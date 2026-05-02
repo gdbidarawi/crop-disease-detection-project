@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Crop Disease Detector</title>
+  <link rel="stylesheet" href="/static/css/style.css" />
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="header">
+    <div class="header-inner">
+      <div class="logo">
+        <span class="logo-icon">🌿</span>
+        <span class="logo-text">CropGuard AI</span>
+      </div>
+      <nav class="nav">
+        <a href="#upload-section">Diagnose</a>
+        <a href="#how-it-works">How it works</a>
+        <a href="/health" target="_blank">API Status</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero">
+    <h1>Detect Crop Diseases Instantly</h1>
+    <p>Upload a leaf image and get an AI-powered disease diagnosis in seconds.</p>
+  </section>
+
+  <!-- Upload Section -->
+  <main class="container" id="upload-section">
+    <div class="card upload-card">
+      <h2>Upload Leaf Image</h2>
+
+      <!-- Drop zone -->
+      <div class="drop-zone" id="dropZone">
+        <div class="drop-icon">📷</div>
+        <p class="drop-label">Drag &amp; drop an image here</p>
+        <p class="drop-sub">or</p>
+        <label class="btn btn-primary" for="fileInput">Choose File</label>
+        <input type="file" id="fileInput" accept="image/*" hidden />
+        <p class="drop-sub" style="margin-top:12px">JPG, PNG, WEBP · max 16 MB</p>
+      </div>
+
+      <!-- Preview -->
+      <div class="preview-area" id="previewArea" style="display:none">
+        <img id="previewImg" alt="Preview" />
+        <button class="btn btn-outline" id="changeBtn">Change image</button>
+      </div>
+
+      <!-- Analyse button -->
+      <button class="btn btn-success btn-full" id="analyseBtn" style="display:none">
+        Analyse Image
+      </button>
+
+      <!-- Loading indicator -->
+      <div class="loading" id="loading" style="display:none">
+        <div class="spinner"></div>
+        <p>Analysing leaf…</p>
+      </div>
+    </div>
+
+    <!-- Results card -->
+    <div class="card result-card" id="resultCard" style="display:none">
+      <h2>Diagnosis Result</h2>
+
+      <!-- Main prediction -->
+      <div class="result-main" id="resultMain"></div>
+
+      <!-- Disease info -->
+      <div class="result-info" id="resultInfo"></div>
+
+      <!-- Confidence bar -->
+      <div class="conf-section">
+        <h3>Confidence</h3>
+        <div class="conf-bar-wrap">
+          <div class="conf-bar" id="confBar"></div>
+        </div>
+        <span class="conf-label" id="confLabel"></span>
+      </div>
+
+      <!-- Top-5 predictions -->
+      <div class="top5-section">
+        <h3>Top predictions</h3>
+        <ul class="top5-list" id="top5List"></ul>
+      </div>
+
+      <!-- Reset -->
+      <button class="btn btn-outline btn-full" id="resetBtn">Diagnose another leaf</button>
+    </div>
+
+    <!-- Error card -->
+    <div class="card error-card" id="errorCard" style="display:none">
+      <div class="error-icon">⚠️</div>
+      <p id="errorMsg"></p>
+      <button class="btn btn-outline" id="errorResetBtn">Try again</button>
+    </div>
+  </main>
+
+  <!-- How it works -->
+  <section class="how-it-works" id="how-it-works">
+    <div class="container">
+      <h2>How it works</h2>
+      <div class="steps">
+        <div class="step">
+          <div class="step-icon">📸</div>
+          <h3>1. Upload</h3>
+          <p>Take a clear photo of the affected leaf and upload it here.</p>
+        </div>
+        <div class="step">
+          <div class="step-icon">🧠</div>
+          <h3>2. AI Analysis</h3>
+          <p>Our MobileNetV2 model analyses the image in milliseconds.</p>
+        </div>
+        <div class="step">
+          <div class="step-icon">💊</div>
+          <h3>3. Treatment</h3>
+          <p>Get the diagnosis and recommended treatment actions instantly.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <p>CropGuard AI — Deep learning for food security</p>
+  </footer>
+
+  <script src="/static/js/app.js"></script>
+</body>
+</html>
